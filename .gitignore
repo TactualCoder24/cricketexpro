@@ -1,4 +1,13 @@
-model/raw/
+# raw data: keep only data and licence files
+model/raw/*/*
+!model/raw/ipl/csv/
+!model/raw/ipl/json/
+!model/raw/ipl/README.md
+!model/raw/gb/data/
+!model/raw/gb/DATA_LICENSE.md
+!model/raw/cd/data/
+!model/raw/cd/DESCRIPTION
+!model/raw/*/LICENSE
 model/work/*
 !model/work/matches.json
 !model/work/fit/

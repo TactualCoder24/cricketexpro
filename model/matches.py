@@ -3,7 +3,7 @@ import pandas as pd,json
 W='work/'
 canon={'Delhi Daredevils':'DC','Delhi Capitals':'DC','Kings XI Punjab':'PBKS','Punjab Kings':'PBKS','Royal Challengers Bangalore':'RCB','Royal Challengers Bengaluru':'RCB','Chennai Super Kings':'CSK','Mumbai Indians':'MI','Kolkata Knight Riders':'KKR','Rajasthan Royals':'RR','Sunrisers Hyderabad':'SRH','Deccan Chargers':'DCH','Gujarat Titans':'GT','Lucknow Super Giants':'LSG','Gujarat Lions':'GL','Rising Pune Supergiant':'RPS','Rising Pune Supergiants':'RPS','Pune Warriors':'PWI','Kochi Tuskers Kerala':'KTK'}
 M=pd.read_pickle(W+'M.pkl');m=M[M.lg=='IPL'].copy();R=[];xi=json.load(open(W+'xi.json'))
-mc=pd.read_csv('raw/ritesh/csv/Match_Info.csv').astype({'match_number':str}).set_index('match_number')
+mc=pd.read_csv('raw/ipl/csv/Match_Info.csv').astype({'match_number':str}).set_index('match_number')
 m=m.sort_values(['date','match_id']);m['rev']=m.groupby('year').date.transform('size')-m.groupby('year').cumcount()
 m['po']=m.rev<=m.year.map(lambda y:3 if y<=2009 else 4) # the last matches of a season are the knockouts
 s=lambda v:v if isinstance(v,str) and v in canon else None

@@ -56,7 +56,7 @@ if __name__=='__main__':
     for _,r in ipl[['batter','batter_id']].drop_duplicates().iterrows(): n2i[r.batter]=r.batter_id
     allp=pd.concat([full[full.lg=='IPL'][['batter','batter_id']].set_axis(['n','i'],axis=1),full[full.lg=='IPL'][['bowler','bowler_id']].set_axis(['n','i'],axis=1),full[full.lg=='IPL'][['non_striker','batter_id']].set_axis(['n','i'],axis=1).iloc[0:0]]).drop_duplicates()
     dup=allp.groupby('n').i.nunique();print('ambiguous names',dup[dup>1].index.tolist());n2i=dict(zip(allp.n,allp.i))
-    mi=pd.read_csv('raw/ritesh/csv/Match_Info.csv');xi={}
+    mi=pd.read_csv('raw/ipl/csv/Match_Info.csv');xi={}
     for r in mi.itertuples(): xi[str(r.match_number)]=[[ (n2i.get(x.strip()) or 'x:'+x.strip()) for x in str(s).split(',')] for s in (r.team1_players,r.team2_players)]+[r.team1,r.team2,r.toss_winner,r.toss_decision]
     json.dump(xi,open(W+'xi.json','w'));json.dump({v:k for k,v in n2i.items()},open(W+'iplnames.json','w'))
     ymap=dict(zip(M[M.lg=='IPL'].match_id.astype(str),M[M.lg=='IPL'].year));ps={}
