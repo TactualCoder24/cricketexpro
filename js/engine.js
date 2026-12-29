@@ -246,7 +246,7 @@
     const cal = squads.map((S, t) => calib(P, order(usual(S, t)))), nQ = o.playoffs || 4;
     for (let q = 0; q < N; q++) {
       const ts = codes.map((c) => r.n() * tsd + (teams[c].adj || 0));
-      const form = squads.map(S => S.map(p => { const lost = r() < (p.out == null ? 0.06 : p.out); return { z: r.n() * Math.hypot(CFG.formSd, p._us) + (p.hot || 0), zw: r.n() * Math.hypot(CFG.formSd, p._uw) + (p.hot || 0), lost, r: 0, b: 0, w: 0, wb: 0, wr: 0, m: 0, o: 0, x: 0 }; }));
+      const form = squads.map(S => S.map(p => { const lost = r() < (p.out == null ? 0 : p.out); return { z: r.n() * Math.hypot(CFG.formSd, p._us) + (p.hot || 0), zw: r.n() * Math.hypot(CFG.formSd, p._uw) + (p.hot || 0), lost, r: 0, b: 0, w: 0, wb: 0, wr: 0, m: 0, o: 0, x: 0 }; }));
       const T = codes.map(() => ({ p: 0, w: 0, rf: 0, bf: 0, ra: 0, ba: 0 }));
       const game = (h, a, ven, neutral) => {
         const L = [h, a].map(t => pick(squads[t], form[t], r, teams[codes[t]], o));
@@ -271,6 +271,7 @@
         T[m.f].rf += m.x.runs; T[m.f].bf += b1; T[m.g].ra += m.x.runs; T[m.g].ba += b1; T[m.g].rf += m.y.runs; T[m.g].bf += b2; T[m.f].ra += m.y.runs; T[m.f].ba += b2;
         if (res.scores.length < 20000) res.scores.push(m.x.runs);
       }
+      form.forEach(S => S.forEach(f => { f.lm = f.m; })); // league matches only; playoffs come after this
       const nrr = t => (t.bf ? t.rf / t.bf : 0) - (t.ba ? t.ra / t.ba : 0);
       const tab = codes.map((_, i) => i).sort((a, b) => T[b].p - T[a].p || (o.winsFirst ? T[b].w - T[a].w : 0) || nrr(T[b]) - nrr(T[a]));
       tab.forEach((t, i) => { res.pos[t][i]++; res.pts[t].push(T[t].p); res.wins[t] += T[t].w; if (i < nQ) res.top4[t]++; if (i < 2) res.top2[t]++; }); res.last[tab[nt - 1]]++;
@@ -282,7 +283,7 @@
       else { const q1 = game(tab[0], tab[1], pv[0], true), el = game(tab[2], tab[3], pv[1], true); F1 = q1.w; F2 = game(q1.l, el.w, pv[2], true).w; }
       res.final[F1]++; res.final[F2]++; if (o.format === 'league') { res.title[tab[0]]++; } else res.title[game(F1, F2, pv[3], true).w]++;
       let or = -1, oi = null, pw = -1, pe = 0, pi = null;
-      squads.forEach((S, t) => S.forEach((p, i) => { const f = form[t][i], a = res.pl[p.id]; a.m += f.m; a.r += f.r; a.b += f.b; a.w += f.w; a.wb += f.wb; a.wr += f.wr; a.o += f.o; a.x += f.x; a.R.push(f.r); a.W.push(f.w); if (f.r > or) { or = f.r; oi = p.id; } const ec = f.wb ? f.wr / f.wb : 9; if (f.w > pw || (f.w === pw && ec < pe)) { pw = f.w; pe = ec; pi = p.id; } }));
+      squads.forEach((S, t) => S.forEach((p, i) => { const f = form[t][i], a = res.pl[p.id]; a.m += f.lm; a.r += f.r; a.b += f.b; a.w += f.w; a.wb += f.wb; a.wr += f.wr; a.o += f.o; a.x += f.x; a.R.push(f.r); a.W.push(f.w); if (f.r > or) { or = f.r; oi = p.id; } const ec = f.wb ? f.wr / f.wb : 9; if (f.w > pw || (f.w === pw && ec < pe)) { pw = f.w; pe = ec; pi = p.id; } }));
       res.pl[oi].cap++; res.pl[pi].pcap++;
       if (o.progress && (q & 31) === 31) o.progress(q / N);
     }
@@ -292,7 +293,7 @@
   /* Choose a playing twelve: first-choice players who are fit, then the best like-for-like cover. */
   function pick(S, F, r, team, o) {
     const size = o.noImpact ? 11 : 12, want = [], osMax = 4; let os = 0;
-    const miss = o.miss == null ? 0.07 : o.miss;
+    const miss = o.miss == null ? 0 : o.miss; // regulars play every match unless a player has his own chance of missing out
     const fit = S.map((p, i) => !F[i].lost && r() > (p.miss == null ? miss : p.miss));
     const role = p => p.wk ? 0 : (p.pos >= 7.6 && sum(p.pr) > 1.6) ? 2 : sum(p.pr) > 1.2 ? 3 : 1;
     const ranked = team._rank || (team._rank = S.map((p, i) => i).sort((a, b) => (S[a].xi || 99) - (S[b].xi || 99) || S[b].val - S[a].val));

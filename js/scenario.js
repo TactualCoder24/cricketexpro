@@ -46,7 +46,7 @@
     for (const t in T) {
       T[t].forEach(p => {
         if (sc.out && sc.out[p.id]) { p.out = 1; p.gone = 1; }
-        if (sc.fit && sc.fit[p.id]) { p.out = 0.03; p.miss = 0.05; }
+        if (sc.fit && sc.fit[p.id]) { p.out = 0; p.miss = 0; }
         if (sc.miss && sc.miss[p.id]) p.miss = Math.min(1, sc.miss[p.id] / 14);
         if (sc.form && sc.form[p.id]) p.hot = 0.5 * sc.form[p.id];
       });
