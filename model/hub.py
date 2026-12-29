@@ -1,5 +1,5 @@
 """Careers, scorecards, records and batter-v-bowler figures from the raw match files.
-Needs only Python. Run from the model folder. Writes data/careers.json, records.json, matchups.json, grounds.json and cards/<year>.json."""
+Needs only Python. Run from the model folder. Writes data/careers.json, records.json, matchups.json, phases.json, grounds.json and cards/<year>.json."""
 import json, glob, os, re
 from collections import defaultdict
 RAW = 'raw/ipl/json/ipl_match/'; OUT = '../data/'
@@ -24,6 +24,7 @@ for t in load('squads.json').values():
 KEYS = ['m', 'inn', 'no', 'r', 'b', 'hs', 'hsn', 'f', 's', 'l', 'c', 'dk', 'bi', 'bb', 'br', 'w', 'md', 'bw', 'bwr', 'w4', 'w5', 'ct', 'st', 'pom']
 C = defaultdict(lambda: dict.fromkeys(KEYS, 0))  # (player, year, team)
 VS = defaultdict(lambda: [0] * 5)                # (batter, bowler): balls, runs, outs, fours, sixes
+PH = defaultdict(lambda: {e: [[[0] * 5 for _ in range(3)] for _ in range(2)] for e in ('all', 'new')})  # batting and bowling by phase
 cards = defaultdict(dict); R = defaultdict(list)
 
 for m in M:
@@ -38,7 +39,7 @@ for m in M:
         t = CANON[inn['team']]; bt = {}; bw = {}; fow = []; worm = []; tot = wk = legal = 0; ex = defaultdict(int); p_r = p_b = 0
         opp = m['t2'] if t == m['t1'] else m['t1']; sup = bool(inn.get('super_over')); how = {}; big = []
         for o in inn.get('overs', []):
-            ov = defaultdict(lambda: [0, 0])
+            ov = defaultdict(lambda: [0, 0]); ph = 0 if o['over'] < 6 else 1 if o['over'] < 15 else 2; eras = [] if sup else ['all', 'new'] if y >= 2023 else ['all']
             for d in o['deliveries']:
                 a, z, n = ids[d['batter']], ids[d['bowler']], ids[d['non_striker']]; r = d['runs']; e = d.get('extras', {})
                 for q in (a, n): bt.setdefault(q, [0, 0, 0, 0])
@@ -47,6 +48,9 @@ for m in M:
                 A[0] += r['batter']; A[1] += not wide; A[2] += four; A[3] += six; legal += ok; tot += r['total']; p_r += r['total']; p_b += not wide
                 B[0] += ok; B[2] += conc; B[4] += e.get('wides', 0); B[5] += e.get('noballs', 0); ov[z][0] += ok; ov[z][1] += conc
                 for k, v in e.items(): ex[k] += v
+                for q in eras:
+                    v = PH[a][q][0][ph]; v[0] += not wide; v[1] += r['batter']; v[3] += four; v[4] += six
+                    v = PH[z][q][1][ph]; v[0] += ok; v[1] += conc; v[3] += ok and r['total'] == 0
                 if not sup:
                     v = VS[a, z]; v[0] += not wide; v[1] += r['batter']; v[3] += four; v[4] += six
                     for lim in (50, 100):
@@ -61,8 +65,11 @@ for m in M:
                         if not sup: R['stand'].append([p_r, p_b, t, opp, key, sorted({a, n}), wk, 1])
                     elif not sup and p_r: R['stand'].append([p_r, p_b, t, opp, key, sorted({a, n}), wk + 1, 0])
                     p_r = p_b = 0
+                    if k not in NOT_OUT:
+                        for q in eras: PH[o_][q][0][ph][2] += 1
                     if k not in NOT_BOWLER:
                         B[3] += 1
+                        for q in eras: PH[z][q][1][ph][2] += 1
                         if not sup: VS[a, z][2] += 1
                     if not sup:
                         if k == 'caught and bowled': C[z, y, opp]['ct'] += 1
@@ -95,6 +102,7 @@ for m in M:
 for y, c in cards.items():
     used = {q for k in c.values() for i in k['i'] for q in [*(b[0] for b in i['bat']), *(b[0] for b in i['bowl']), *i['dnb']]} | {q for k in c.values() for q in k['pom']}
     dump(dict(n={i: NAME[i] for i in sorted(used)}, m=c), f'cards/{y}.json')
+dump({i: dict(n=NAME[i], **{e: [[[int(v) for v in p] for p in s] for s in x[e]] for e in x if any(p[0] >= 100 for s in x[e] for p in s)}) for i, x in PH.items() if any(p[0] >= 100 for s in x['all'] for p in s)}, 'phases.json')
 P = defaultdict(list)
 for (i, y, t), c in sorted(C.items(), key=lambda x: (x[0][1], x[0][0])): P[i].append([y, t] + [int(c[k]) for k in KEYS])
 dump(dict(k=['y', 't'] + KEYS, p={i: [NAME[i], v] for i, v in P.items()}), 'careers.json')

@@ -23,6 +23,9 @@ for y, s in S.items():
 G = L('grounds.json'); V = L('venues.json'); ok(set(G) == set(V), 'grounds', set(G) ^ set(V))
 for v, g in G.items():
     tot = [q for s in S.values() for m in s['m'] if m[1] == v and m[4] for q in m[5:7] if q]; ok(max(q[0] for q in tot) == g['high'][0][0], 'ground high', v)
+for i, x in L('phases.json').items():
+    q = [r for r in rows if r['id'] == i]; b, w = ([sum(p[c] for p in s) for c in range(3)] for s in x['all'])
+    ok(b == [sum(r['b'] for r in q), sum(r['r'] for r in q), sum(r['inn'] - r['no'] for r in q)], 'phase bat', x['n'], b); ok(w == [sum(r['bb'] for r in q), sum(r['br'] for r in q), sum(r['w'] for r in q)], 'phase bowl', x['n'], w)
 f = 0
 for i, v in F.items():
     if v.get('c'):

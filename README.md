@@ -9,6 +9,9 @@ The simulator plays the season 20,000 times and shows how often each team wins t
 - **Players:** full batting, bowling and fielding figures for all 809 IPL players, by season and team.
 - **Scorecards:** all 1,242 completed or part-played matches, with an over-by-over chart.
 - **Match finder:** closest finishes, Super Overs, finals and more, by team, season and ground.
+- **Season replay:** the points table of any season, one match day at a time.
+- **Milestones:** career landmarks within reach in 2027.
+- **Phase specialists:** the best in the powerplay, middle and death overs.
 - **Team histories:** records and leaders for all 15 teams, including those that no longer play.
 - **Match of the day:** a match from this date, or a classic close finish.
 - **Records:** highest scores, best bowling, fastest fifties and hundreds, partnerships, totals and chases.
