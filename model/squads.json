@@ -1,0 +1,1691 @@
+{
+ "CSK": [
+  {
+   "name": "Ruturaj Gaikwad",
+   "id": "45a43fe2",
+   "os": 0,
+   "wk": 0,
+   "xi": 3
+  },
+  {
+   "name": "Sanju Samson",
+   "id": "a4cc73aa",
+   "os": 0,
+   "wk": 1,
+   "xi": 2
+  },
+  {
+   "name": "Kartik Sharma",
+   "id": "7b679de5",
+   "os": 0,
+   "wk": 1,
+   "xi": 6
+  },
+  {
+   "name": "Urvil Patel",
+   "id": "cf59b3f0",
+   "os": 0,
+   "wk": 1
+  },
+  {
+   "name": "Ayush Mhatre",
+   "id": "b2b4f545",
+   "os": 0,
+   "wk": 0,
+   "xi": 1
+  },
+  {
+   "name": "Dewald Brevis",
+   "id": "844e79d1",
+   "os": 1,
+   "wk": 0,
+   "xi": 4
+  },
+  {
+   "name": "Sarfaraz Khan",
+   "id": "f088b960",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Nitish Rana",
+   "id": "fb2d1dda",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Shivam Dube",
+   "id": "a4e37e47",
+   "os": 0,
+   "wk": 0,
+   "xi": 5
+  },
+  {
+   "name": "Samant Jakhar",
+   "id": "ec181c76",
+   "os": 0,
+   "wk": 0,
+   "xi": 7
+  },
+  {
+   "name": "Ramakrishna Ghosh",
+   "id": "dee07622",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Anshul Kamboj",
+   "id": "fcc21ace",
+   "os": 0,
+   "wk": 0,
+   "xi": 9
+  },
+  {
+   "name": "Jamie Overton",
+   "id": "59559bc2",
+   "os": 1,
+   "wk": 0,
+   "xi": 8
+  },
+  {
+   "name": "Jack Edwards",
+   "id": "f787e0eb",
+   "os": 1,
+   "wk": 0
+  },
+  {
+   "name": "Nathan Smith",
+   "id": "05b1aef8",
+   "os": 1,
+   "wk": 0
+  },
+  {
+   "name": "Prashant Veer",
+   "id": "e148e6bd",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Daksh Kamra",
+   "new": [
+    "AR",
+    "R",
+    "LS"
+   ],
+   "id": "new01",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Akeal Hosein",
+   "id": "4d7f517e",
+   "os": 1,
+   "wk": 0,
+   "xi": 10
+  },
+  {
+   "name": "Noor Ahmad",
+   "id": "efc04be7",
+   "os": 1,
+   "wk": 0,
+   "xi": 11
+  },
+  {
+   "name": "Rahul Chahar",
+   "id": "2ed569a0",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Shreyas Gopal",
+   "id": "7a8bd078",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Avesh Khan",
+   "id": "eef2536f",
+   "os": 0,
+   "wk": 0,
+   "xi": 12
+  },
+  {
+   "name": "Tushar Deshpande",
+   "id": "46a9bea1",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Mukesh Choudhary",
+   "id": "765a4731",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Gurjapneet Singh",
+   "id": "cc61ee8f",
+   "os": 0,
+   "wk": 0
+  }
+ ],
+ "DC": [
+  {
+   "name": "Ashutosh Sharma",
+   "id": "84d9c311",
+   "os": 0,
+   "wk": 0,
+   "xi": 7
+  },
+  {
+   "name": "Auqib Nabi",
+   "id": "7c3c0337",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Axar Patel",
+   "id": "2e171977",
+   "os": 0,
+   "wk": 0,
+   "xi": 8
+  },
+  {
+   "name": "David Miller",
+   "id": "d67d5f00",
+   "os": 1,
+   "wk": 0,
+   "xi": 5
+  },
+  {
+   "name": "KL Rahul",
+   "id": "b17e2f24",
+   "os": 0,
+   "wk": 1,
+   "xi": 1
+  },
+  {
+   "name": "Kyle Jamieson",
+   "id": "68c56d09",
+   "os": 1,
+   "wk": 0
+  },
+  {
+   "name": "Lungi Ngidi",
+   "id": "f834dcfc",
+   "os": 1,
+   "wk": 0,
+   "xi": 11
+  },
+  {
+   "name": "Madhav Tiwari",
+   "id": "fb5f69e4",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Mukesh Kumar",
+   "id": "2cffab74",
+   "os": 0,
+   "wk": 0,
+   "xi": 12
+  },
+  {
+   "name": "Prithvi Shaw",
+   "id": "8b3e9c7c",
+   "os": 0,
+   "wk": 0,
+   "xi": 2
+  },
+  {
+   "name": "Sameer Rizvi",
+   "id": "f89d3b11",
+   "os": 0,
+   "wk": 0,
+   "xi": 6
+  },
+  {
+   "name": "Tripurana Vijay",
+   "id": "51ec3919",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Tristan Stubbs",
+   "id": "85b3fab2",
+   "os": 1,
+   "wk": 1,
+   "xi": 4
+  },
+  {
+   "name": "Vipraj Nigam",
+   "id": "5ffc0565",
+   "os": 0,
+   "wk": 0,
+   "xi": 9
+  },
+  {
+   "name": "Jaydev Unadkat",
+   "id": "1e66c162",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Sukhdeep Singh Bajwa",
+   "id": "889e817b",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Sonny Baker",
+   "id": "78c12883",
+   "os": 1,
+   "wk": 0,
+   "xi": 10
+  },
+  {
+   "name": "Mahli Beardman",
+   "id": "b5a12740",
+   "os": 1,
+   "wk": 0
+  },
+  {
+   "name": "Ashwin Hebbar",
+   "id": "b11d8647",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Paul Walter",
+   "id": "57590dbb",
+   "os": 1,
+   "wk": 0
+  },
+  {
+   "name": "Aryaman Singh",
+   "id": "29d8f4f5",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Sahil Parakh",
+   "id": "926c7443",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Vivek Shelar",
+   "id": "386a79ff",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Rishabh Pant",
+   "id": "919a3be2",
+   "os": 0,
+   "wk": 1,
+   "xi": 3
+  },
+  {
+   "name": "Zeeshan Ansari",
+   "id": "36619795",
+   "os": 0,
+   "wk": 0
+  }
+ ],
+ "GT": [
+  {
+   "name": "Anuj Rawat",
+   "id": "c8f5f961",
+   "os": 0,
+   "wk": 1
+  },
+  {
+   "name": "Ashok Sharma",
+   "id": "50c09020",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Glenn Phillips",
+   "id": "9a46c4e5",
+   "os": 1,
+   "wk": 1,
+   "xi": 4
+  },
+  {
+   "name": "Jason Holder",
+   "id": "0f721006",
+   "os": 1,
+   "wk": 0
+  },
+  {
+   "name": "Jayant Yadav",
+   "id": "81049310",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Jos Buttler",
+   "id": "99b75528",
+   "os": 1,
+   "wk": 1,
+   "xi": 3
+  },
+  {
+   "name": "Kagiso Rabada",
+   "id": "e62dd25d",
+   "os": 1,
+   "wk": 0,
+   "xi": 9
+  },
+  {
+   "name": "Kumar Kushagra",
+   "id": "57ca01b3",
+   "os": 0,
+   "wk": 1
+  },
+  {
+   "name": "Manav Suthar",
+   "id": "025c4400",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Mohammed Siraj",
+   "id": "2f49c897",
+   "os": 0,
+   "wk": 0,
+   "xi": 11
+  },
+  {
+   "name": "Arshad Khan",
+   "id": "12314277",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Nishant Sindhu",
+   "id": "3cea23da",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Prasidh Krishna",
+   "id": "85e0cf10",
+   "os": 0,
+   "wk": 0,
+   "xi": 12
+  },
+  {
+   "name": "Sai Kishore",
+   "id": "c7a995d3",
+   "os": 0,
+   "wk": 0,
+   "xi": 10
+  },
+  {
+   "name": "Rahul Tewatia",
+   "id": "39a2dfa8",
+   "os": 0,
+   "wk": 0,
+   "xi": 6
+  },
+  {
+   "name": "Rashid Khan",
+   "id": "5f547c8b",
+   "os": 1,
+   "wk": 0,
+   "xi": 7
+  },
+  {
+   "name": "Sai Sudharsan",
+   "id": "d5130a30",
+   "os": 0,
+   "wk": 0,
+   "xi": 2
+  },
+  {
+   "name": "Shubman Gill",
+   "id": "b4b99816",
+   "os": 0,
+   "wk": 0,
+   "xi": 1
+  },
+  {
+   "name": "Tom Banton",
+   "id": "25f7b7d6",
+   "os": 1,
+   "wk": 1
+  },
+  {
+   "name": "Washington Sundar",
+   "id": "f19ccfad",
+   "os": 0,
+   "wk": 0,
+   "xi": 5
+  },
+  {
+   "name": "Anrich Nortje",
+   "id": "acdc62f5",
+   "os": 1,
+   "wk": 0
+  },
+  {
+   "name": "Kounain Quraishi",
+   "id": "26d4bd85",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Yash Rathod",
+   "new": [
+    "AR",
+    "L",
+    "LS"
+   ],
+   "id": "new02",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Harshal Patel",
+   "id": "f986ca1a",
+   "os": 0,
+   "wk": 0,
+   "xi": 8
+  },
+  {
+   "name": "Suryansh Shedge",
+   "id": "970ddd24",
+   "os": 0,
+   "wk": 0
+  }
+ ],
+ "KKR": [
+  {
+   "name": "Angkrish Raghuvanshi",
+   "id": "d7017798",
+   "os": 0,
+   "wk": 0,
+   "xi": 3
+  },
+  {
+   "name": "Anukul Roy",
+   "id": "e4cdf230",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Cameron Green",
+   "id": "eaa76d3c",
+   "os": 1,
+   "wk": 0,
+   "xi": 4
+  },
+  {
+   "name": "Finn Allen",
+   "id": "bf74b130",
+   "os": 1,
+   "wk": 0
+  },
+  {
+   "name": "Harshit Rana",
+   "id": "77b1aa15",
+   "os": 0,
+   "wk": 0,
+   "xi": 9
+  },
+  {
+   "name": "Kartik Tyagi",
+   "id": "5d2eea49",
+   "os": 0,
+   "wk": 0,
+   "xi": 12
+  },
+  {
+   "name": "Manish Pandey",
+   "id": "93b4fc78",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Prashant Solanki",
+   "id": "c695b423",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Ramandeep Singh",
+   "id": "be24ead0",
+   "os": 0,
+   "wk": 0,
+   "xi": 8
+  },
+  {
+   "name": "Rinku Singh",
+   "id": "0a509d6b",
+   "os": 0,
+   "wk": 0,
+   "xi": 6
+  },
+  {
+   "name": "Rovman Powell",
+   "id": "650d5e49",
+   "os": 1,
+   "wk": 0
+  },
+  {
+   "name": "Sarthak Ranjan",
+   "id": "d7cdefa9",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Saurabh Dubey",
+   "id": "11061889",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Sunil Narine",
+   "id": "9d430b40",
+   "os": 1,
+   "wk": 0,
+   "xi": 1
+  },
+  {
+   "name": "Tim Seifert",
+   "id": "4663bd23",
+   "os": 1,
+   "wk": 1,
+   "xi": 2
+  },
+  {
+   "name": "Vaibhav Arora",
+   "id": "7c3b3b78",
+   "os": 0,
+   "wk": 0,
+   "xi": 10
+  },
+  {
+   "name": "Varun Chakaravarthy",
+   "id": "5b7ab5a9",
+   "os": 0,
+   "wk": 0,
+   "xi": 11
+  },
+  {
+   "name": "Ben Stokes",
+   "id": "e087956b",
+   "os": 1,
+   "wk": 0,
+   "xi": 5
+  },
+  {
+   "name": "Nehal Wadhera",
+   "id": "d1a60072",
+   "os": 0,
+   "wk": 0,
+   "xi": 7
+  },
+  {
+   "name": "Onkar Tarmale",
+   "new": [
+    "BWL",
+    "R",
+    "RF"
+   ],
+   "id": "new03",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Dan Lawrence",
+   "id": "4b685e2d",
+   "os": 1,
+   "wk": 0
+  },
+  {
+   "name": "Yudhvir Singh",
+   "id": "4885bbe6",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Sairaj Patil",
+   "id": "79b35258",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Rahul Tripathi",
+   "id": "77255a9e",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Shamar Joseph",
+   "id": "97290faf",
+   "os": 1,
+   "wk": 0
+  }
+ ],
+ "LSG": [
+  {
+   "name": "Abdul Samad",
+   "id": "8e514b4c",
+   "os": 0,
+   "wk": 0,
+   "xi": 6
+  },
+  {
+   "name": "Aiden Markram",
+   "id": "6a26221c",
+   "os": 1,
+   "wk": 0,
+   "xi": 1
+  },
+  {
+   "name": "Akash Singh",
+   "id": "b483905d",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Akshat Raghuwanshi",
+   "id": "d8d67045",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Arjun Tendulkar",
+   "id": "44aac2f0",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Arshin Kulkarni",
+   "id": "2d140b79",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Ayush Badoni",
+   "id": "872b03f7",
+   "os": 0,
+   "wk": 0,
+   "xi": 5
+  },
+  {
+   "name": "Digvesh Rathi",
+   "id": "13fc5c6d",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Josh Inglis",
+   "id": "989889ff",
+   "os": 1,
+   "wk": 1,
+   "xi": 4
+  },
+  {
+   "name": "Mayank Yadav",
+   "id": "b1ad996b",
+   "os": 0,
+   "wk": 0,
+   "xi": 12
+  },
+  {
+   "name": "Mohsin Khan",
+   "id": "c33d8116",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Mukul Choudhary",
+   "id": "1c84109e",
+   "os": 0,
+   "wk": 1
+  },
+  {
+   "name": "Nicholas Pooran",
+   "id": "3241e3fd",
+   "os": 1,
+   "wk": 1,
+   "xi": 3
+  },
+  {
+   "name": "Prince Yadav",
+   "id": "80b2fb19",
+   "os": 0,
+   "wk": 0,
+   "xi": 11
+  },
+  {
+   "name": "Shahbaz Ahmed",
+   "id": "f9e6e7ef",
+   "os": 0,
+   "wk": 0,
+   "xi": 8
+  },
+  {
+   "name": "Deepak Chahar",
+   "id": "23eeb873",
+   "os": 0,
+   "wk": 0,
+   "xi": 9
+  },
+  {
+   "name": "Uday Saharan",
+   "id": "09919b95",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Siddharth Joon",
+   "new": [
+    "WK",
+    "L",
+    ""
+   ],
+   "id": "new04",
+   "os": 0,
+   "wk": 1,
+   "xi": 2
+  },
+  {
+   "name": "Raj Limbani",
+   "id": "04d1cdd2",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Spencer Johnson",
+   "id": "83c3e8e3",
+   "os": 1,
+   "wk": 0
+  },
+  {
+   "name": "Dushmantha Chameera",
+   "id": "327b58d3",
+   "os": 1,
+   "wk": 0
+  },
+  {
+   "name": "Rohan Rana",
+   "new": [
+    "AR",
+    "R",
+    "RM"
+   ],
+   "id": "new05",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Emanjot Singh Chahal",
+   "id": "1a4900b4",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Kuldeep Yadav",
+   "id": "8d2c70ad",
+   "os": 0,
+   "wk": 0,
+   "xi": 10
+  },
+  {
+   "name": "Sam Curran",
+   "id": "e94915e6",
+   "os": 1,
+   "wk": 0,
+   "xi": 7
+  }
+ ],
+ "MI": [
+  {
+   "name": "Ashwani Kumar",
+   "id": "d45c29b1",
+   "os": 0,
+   "wk": 0,
+   "xi": 12
+  },
+  {
+   "name": "Corbin Bosch",
+   "id": "172dff15",
+   "os": 1,
+   "wk": 0
+  },
+  {
+   "name": "Jasprit Bumrah",
+   "id": "462411b3",
+   "os": 0,
+   "wk": 0,
+   "xi": 9
+  },
+  {
+   "name": "Mitchell Santner",
+   "id": "e4a0deae",
+   "os": 1,
+   "wk": 0,
+   "xi": 7
+  },
+  {
+   "name": "Naman Dhir",
+   "id": "fffa744b",
+   "os": 0,
+   "wk": 0,
+   "xi": 6
+  },
+  {
+   "name": "Quinton de Kock",
+   "id": "372455c4",
+   "os": 1,
+   "wk": 1
+  },
+  {
+   "name": "Raghu Sharma",
+   "id": "5b615e7c",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Raj Angad Bawa",
+   "id": "ba6b2f91",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Rohit Sharma",
+   "id": "740742ef",
+   "os": 0,
+   "wk": 0,
+   "xi": 1
+  },
+  {
+   "name": "Ryan Rickelton",
+   "id": "e66732f8",
+   "os": 1,
+   "wk": 1,
+   "xi": 2
+  },
+  {
+   "name": "Shardul Thakur",
+   "id": "1abb78f8",
+   "os": 0,
+   "wk": 0,
+   "xi": 8
+  },
+  {
+   "name": "Sherfane Rutherford",
+   "id": "d014d5ac",
+   "os": 1,
+   "wk": 0
+  },
+  {
+   "name": "Suryakumar Yadav",
+   "id": "271f83cd",
+   "os": 0,
+   "wk": 0,
+   "xi": 3
+  },
+  {
+   "name": "Tilak Varma",
+   "id": "b0482a1d",
+   "os": 0,
+   "wk": 0,
+   "xi": 4
+  },
+  {
+   "name": "Will Jacks",
+   "id": "9caf69a1",
+   "os": 1,
+   "wk": 0,
+   "xi": 5
+  },
+  {
+   "name": "Matheesha Pathirana",
+   "id": "64839cb3",
+   "os": 1,
+   "wk": 0,
+   "xi": 11
+  },
+  {
+   "name": "Jhathavedh Subramanyan",
+   "new": [
+    "BWL",
+    "R",
+    "LS"
+   ],
+   "id": "new06",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Rahul Kumar",
+   "new": [
+    "BAT",
+    "L",
+    "OS"
+   ],
+   "id": "new07",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Divyansh Joshi",
+   "id": "989006c5",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Krish Bhagat",
+   "id": "e48a4814",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "SDNV Prasad",
+   "id": "5b7c8d40",
+   "os": 0,
+   "wk": 1
+  },
+  {
+   "name": "Kartik Yadav",
+   "new": [
+    "AR",
+    "L",
+    "SLA"
+   ],
+   "id": "new08",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Navpreet Singh",
+   "new": [
+    "BWL",
+    "R",
+    "RF"
+   ],
+   "id": "new09",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Arshdeep Singh",
+   "id": "244048f6",
+   "os": 0,
+   "wk": 0,
+   "xi": 10
+  }
+ ],
+ "PBKS": [
+  {
+   "name": "Azmatullah Omarzai",
+   "id": "8f6dd463",
+   "os": 1,
+   "wk": 0,
+   "xi": 8
+  },
+  {
+   "name": "Ben Dwarshuis",
+   "id": "e1b9f3a9",
+   "os": 1,
+   "wk": 0
+  },
+  {
+   "name": "Cooper Connolly",
+   "id": "fe366f34",
+   "os": 1,
+   "wk": 0,
+   "xi": 3
+  },
+  {
+   "name": "Harnoor Singh",
+   "new": [
+    "BAT",
+    "L",
+    ""
+   ],
+   "id": "new10",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Harpreet Brar",
+   "id": "c05edf8e",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Marcus Stoinis",
+   "id": "d9273ee7",
+   "os": 1,
+   "wk": 0,
+   "xi": 7
+  },
+  {
+   "name": "Musheer Khan",
+   "id": "d621b427",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Prabhsimran Singh",
+   "id": "9418198b",
+   "os": 0,
+   "wk": 1,
+   "xi": 2
+  },
+  {
+   "name": "Priyansh Arya",
+   "id": "b5797845",
+   "os": 0,
+   "wk": 0,
+   "xi": 1
+  },
+  {
+   "name": "Shashank Singh",
+   "id": "26989d80",
+   "os": 0,
+   "wk": 0,
+   "xi": 6
+  },
+  {
+   "name": "Shreyas Iyer",
+   "id": "85ec8e33",
+   "os": 0,
+   "wk": 0,
+   "xi": 4
+  },
+  {
+   "name": "Vishnu Vinod",
+   "id": "0494fa6e",
+   "os": 0,
+   "wk": 1
+  },
+  {
+   "name": "Vijaykumar Vyshak",
+   "id": "54e52590",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Xavier Bartlett",
+   "id": "3b53243a",
+   "os": 1,
+   "wk": 0
+  },
+  {
+   "name": "Yash Thakur",
+   "id": "4b31f3a3",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Yuzvendra Chahal",
+   "id": "57ee1fde",
+   "os": 0,
+   "wk": 0,
+   "xi": 12
+  },
+  {
+   "name": "Akash Deep",
+   "id": "0a67aec0",
+   "os": 0,
+   "wk": 0,
+   "xi": 10
+  },
+  {
+   "name": "Trent Boult",
+   "id": "a818c1be",
+   "os": 1,
+   "wk": 0,
+   "xi": 11
+  },
+  {
+   "name": "Tejasvi Dahiya",
+   "id": "f12fe2a1",
+   "os": 0,
+   "wk": 1
+  },
+  {
+   "name": "Kartik Chadha",
+   "id": "a0b59259",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Nikhil Chaudhary",
+   "id": "1f84183a",
+   "os": 1,
+   "wk": 0
+  },
+  {
+   "name": "Richard Gleeson",
+   "id": "402f8494",
+   "os": 1,
+   "wk": 0
+  },
+  {
+   "name": "Aman Khan",
+   "id": "378daa89",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Hardik Pandya",
+   "id": "dbe50b21",
+   "os": 0,
+   "wk": 0,
+   "xi": 5
+  },
+  {
+   "name": "Gurnoor Brar",
+   "id": "99258814",
+   "os": 0,
+   "wk": 0,
+   "xi": 9
+  }
+ ],
+ "RR": [
+  {
+   "name": "Aman Rao",
+   "id": "d25e7bb5",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Brijesh Sharma",
+   "id": "133bbd61",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Dasun Shanaka",
+   "id": "3ff033bb",
+   "os": 1,
+   "wk": 0
+  },
+  {
+   "name": "Dhruv Jurel",
+   "id": "bcf325d2",
+   "os": 0,
+   "wk": 1,
+   "xi": 4
+  },
+  {
+   "name": "Donovan Ferreira",
+   "id": "f0af99a7",
+   "os": 1,
+   "wk": 1,
+   "xi": 5
+  },
+  {
+   "name": "Jofra Archer",
+   "id": "5574750c",
+   "os": 1,
+   "wk": 0,
+   "xi": 8
+  },
+  {
+   "name": "Lhuan-dre Pretorius",
+   "id": "60aa2db3",
+   "os": 1,
+   "wk": 1
+  },
+  {
+   "name": "Nandre Burger",
+   "id": "465aa633",
+   "os": 1,
+   "wk": 0
+  },
+  {
+   "name": "Ravi Bishnoi",
+   "id": "df064e1a",
+   "os": 0,
+   "wk": 0,
+   "xi": 9
+  },
+  {
+   "name": "Ravindra Jadeja",
+   "id": "fe93fd9d",
+   "os": 0,
+   "wk": 0,
+   "xi": 6
+  },
+  {
+   "name": "Riyan Parag",
+   "id": "04a418e8",
+   "os": 0,
+   "wk": 0,
+   "xi": 3
+  },
+  {
+   "name": "Sandeep Sharma",
+   "id": "ce820073",
+   "os": 0,
+   "wk": 0,
+   "xi": 12
+  },
+  {
+   "name": "Shubham Dubey",
+   "id": "6b2ff18f",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Sushant Mishra",
+   "id": "92500ad5",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Vaibhav Sooryavanshi",
+   "id": "470f446b",
+   "os": 0,
+   "wk": 0,
+   "xi": 2
+  },
+  {
+   "name": "Yash Raj Punja",
+   "id": "02dfebbe",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Yashasvi Jaiswal",
+   "id": "6c19c6e5",
+   "os": 0,
+   "wk": 0,
+   "xi": 1
+  },
+  {
+   "name": "Vikalp Tiwari",
+   "id": "16e94e65",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Nahid Rana",
+   "id": "5318ee68",
+   "os": 1,
+   "wk": 0,
+   "xi": 11
+  },
+  {
+   "name": "Pukhraj Mann",
+   "id": "4a9a8c3d",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "James Coles",
+   "id": "9c643d7b",
+   "os": 1,
+   "wk": 0,
+   "xi": 7
+  },
+  {
+   "name": "Kodimela Himateja",
+   "id": "7bdcc4d2",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "JJ Basson",
+   "new": [
+    "BWL",
+    "L",
+    "LF"
+   ],
+   "id": "new11",
+   "os": 1,
+   "wk": 0
+  },
+  {
+   "name": "Mohammed Shami",
+   "id": "8cf9814c",
+   "os": 0,
+   "wk": 0,
+   "xi": 10
+  },
+  {
+   "name": "Manimaran Siddharth",
+   "id": "cf0ccafa",
+   "os": 0,
+   "wk": 0
+  }
+ ],
+ "RCB": [
+  {
+   "name": "Abhinandan Singh",
+   "id": "82c10dac",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Bhuvneshwar Kumar",
+   "id": "2e81a32d",
+   "os": 0,
+   "wk": 0,
+   "xi": 9
+  },
+  {
+   "name": "Devdutt Padikkal",
+   "id": "2c25d4f5",
+   "os": 0,
+   "wk": 0,
+   "xi": 3
+  },
+  {
+   "name": "Jacob Duffy",
+   "id": "dadbdb68",
+   "os": 1,
+   "wk": 0
+  },
+  {
+   "name": "Jitesh Sharma",
+   "id": "800d2d97",
+   "os": 0,
+   "wk": 1,
+   "xi": 5
+  },
+  {
+   "name": "Jordan Cox",
+   "id": "ff154ecd",
+   "os": 1,
+   "wk": 1
+  },
+  {
+   "name": "Josh Hazlewood",
+   "id": "03806cf8",
+   "os": 1,
+   "wk": 0,
+   "xi": 11
+  },
+  {
+   "name": "Kanishk Chouhan",
+   "id": "4014f320",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Krunal Pandya",
+   "id": "5b8c830e",
+   "os": 0,
+   "wk": 0,
+   "xi": 7
+  },
+  {
+   "name": "Nuwan Thushara",
+   "id": "ee1b6c27",
+   "os": 1,
+   "wk": 0
+  },
+  {
+   "name": "Phil Salt",
+   "id": "3d284ca3",
+   "os": 1,
+   "wk": 1,
+   "xi": 2
+  },
+  {
+   "name": "Rajat Patidar",
+   "id": "c740ea83",
+   "os": 0,
+   "wk": 0,
+   "xi": 4
+  },
+  {
+   "name": "Rasikh Salam",
+   "id": "b8527c3d",
+   "os": 0,
+   "wk": 0,
+   "xi": 10
+  },
+  {
+   "name": "Romario Shepherd",
+   "id": "c5aef772",
+   "os": 1,
+   "wk": 0,
+   "xi": 8
+  },
+  {
+   "name": "Suyash Sharma",
+   "id": "9440ef41",
+   "os": 0,
+   "wk": 0,
+   "xi": 12
+  },
+  {
+   "name": "Tim David",
+   "id": "f1f99156",
+   "os": 1,
+   "wk": 0,
+   "xi": 6
+  },
+  {
+   "name": "Venkatesh Iyer",
+   "id": "a24be938",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Vicky Ostwal",
+   "id": "996e8568",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Virat Kohli",
+   "id": "ba607b88",
+   "os": 0,
+   "wk": 0,
+   "xi": 1
+  },
+  {
+   "name": "Yash Dayal",
+   "id": "7210d461",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Shahrukh Khan",
+   "id": "7dcb9bc9",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Manvanth Kumar",
+   "id": "73aee6dd",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Badal Rawat",
+   "id": "5b437ef5",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Pratyush Kumar",
+   "id": "87657dc6",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Tom Curran",
+   "id": "e86754b2",
+   "os": 1,
+   "wk": 0
+  }
+ ],
+ "SRH": [
+  {
+   "name": "Abhishek Sharma",
+   "id": "f29185a1",
+   "os": 0,
+   "wk": 0,
+   "xi": 1
+  },
+  {
+   "name": "Aniket Verma",
+   "id": "a3b0600d",
+   "os": 0,
+   "wk": 0,
+   "xi": 6
+  },
+  {
+   "name": "Brydon Carse",
+   "id": "cad40f5e",
+   "os": 1,
+   "wk": 0
+  },
+  {
+   "name": "Eshan Malinga",
+   "id": "5750bcb4",
+   "os": 1,
+   "wk": 0,
+   "xi": 10
+  },
+  {
+   "name": "Harsh Dubey",
+   "id": "25228673",
+   "os": 0,
+   "wk": 0,
+   "xi": 7
+  },
+  {
+   "name": "Heinrich Klaasen",
+   "id": "235c2bb6",
+   "os": 1,
+   "wk": 1,
+   "xi": 3
+  },
+  {
+   "name": "Ishan Kishan",
+   "id": "752f7486",
+   "os": 0,
+   "wk": 1,
+   "xi": 2
+  },
+  {
+   "name": "Krains Fuletra",
+   "id": "49c05e35",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Nitish Kumar Reddy",
+   "id": "aad0c365",
+   "os": 0,
+   "wk": 0,
+   "xi": 4
+  },
+  {
+   "name": "Pat Cummins",
+   "id": "ded9240e",
+   "os": 1,
+   "wk": 0,
+   "xi": 8
+  },
+  {
+   "name": "Praful Hinge",
+   "id": "ece7b6b3",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Sakib Hussain",
+   "id": "280fff14",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Salil Arora",
+   "id": "d7423da1",
+   "os": 0,
+   "wk": 1
+  },
+  {
+   "name": "Shivang Kumar",
+   "id": "7b44eb3e",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Ravichandran Smaran",
+   "id": "c1e53c3f",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Rachin Ravindra",
+   "id": "ba5e1069",
+   "os": 1,
+   "wk": 0
+  },
+  {
+   "name": "Bailapudi Yeswanth",
+   "id": "13343b2e",
+   "os": 0,
+   "wk": 0,
+   "xi": 9
+  },
+  {
+   "name": "Abhilash Shetty",
+   "id": "6b3fb8f8",
+   "os": 0,
+   "wk": 0
+  },
+  {
+   "name": "Abhishek Porel",
+   "id": "ad3b6e95",
+   "os": 0,
+   "wk": 1
+  },
+  {
+   "name": "Ravi Singh",
+   "id": "548516a6",
+   "os": 0,
+   "wk": 1
+  },
+  {
+   "name": "Shai Hope",
+   "id": "1fc6ef83",
+   "os": 1,
+   "wk": 1
+  },
+  {
+   "name": "Shimron Hetmyer",
+   "id": "48a1d7b7",
+   "os": 1,
+   "wk": 0,
+   "xi": 5
+  },
+  {
+   "name": "Khaleel Ahmed",
+   "id": "a2f46292",
+   "os": 0,
+   "wk": 0,
+   "xi": 12
+  },
+  {
+   "name": "Nathan Ellis",
+   "id": "9eb1455b",
+   "os": 1,
+   "wk": 0
+  },
+  {
+   "name": "T Natarajan",
+   "id": "ce794613",
+   "os": 0,
+   "wk": 0,
+   "xi": 11
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+model/raw/
+model/work/*
+!model/work/matches.json
+!model/work/fit/
+model/work/fit/*
+!model/work/fit/now.json
+model/fit
+model/__pycache__/
+node_modules/

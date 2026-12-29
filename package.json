@@ -1,0 +1,5 @@
+{
+  "name": "cricketexpro",
+  "private": true,
+  "scripts": { "start": "npx serve ." }
+}

@@ -1,0 +1,4 @@
+// 20,000 simulated 2027 seasons, summarised for the site
+const fs=require('fs'),E=require('../js/engine.js');const D=JSON.parse(fs.readFileSync('../data/model.json'));const {Worker,isMainThread,workerData,parentPort}=require('worker_threads');
+const N=10000;if(!isMainThread){const T={};for(const t in D.teams)T[t]={squad:D.teams[t]};const r=E.season(D,T,D.fixtures,{n:N,seed:workerData});parentPort.postMessage(r)}else{Promise.all([1,2].map(s=>new Promise((a,b)=>{const w=new Worker(__filename,{workerData:s*7919});w.on('message',a);w.on('error',b)}))).then(R=>{const o=E.summarise(R);
+fs.writeFileSync('../data/forecast.json',JSON.stringify(o));Object.entries(o.teams).sort((a,b)=>b[1].pts-a[1].pts).forEach(([c,x])=>console.log(c,x.pts,x.lo,x.hi,'top4',x.top4,'title',x.title));console.log(o.score,o.cut)})}

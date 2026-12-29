@@ -1,0 +1,4 @@
+const fs=require('fs'),E=require('../js/engine.js'),W='work/';const M=JSON.parse(fs.readFileSync(W+'matches.json')),A={},P={},G=JSON.parse(fs.readFileSync(W+'gaps.json'));
+for(const m of M){if(m.y<2012||m.nr||!m.i2||m.dl)continue;const p=P[m.y]||(P[m.y]=JSON.parse(fs.readFileSync(`${W}fit/pre${m.y}.json`)));const mk=l=>l.map(i=>Object.assign(p.pl[i],{id:i}));
+const r=E.match(p,mk(m.p1),mk(m.p2),m.v,{n:200,first:m.bf===m.t1?'A':'B',seed:+m.id%1e6,raw:1,edge:-(1-E.CFG.shrink)*(G[m.id]||0)/E.CFG.logitPerUnit});for(const R of[r.recA,r.recB])R.pl.forEach((q,i)=>{const k=m.y+'|'+q.id,a=A[k]||(A[k]=[0,0,0,0,0,0]);a[0]++;a[1]+=R.r[i]/200;a[2]+=R.b[i]/200;a[3]+=R.w[i]/200;a[4]+=R.wb[i]/200;a[5]+=R.wr[i]/200})}
+fs.writeFileSync(W+'pl_pred.csv','y|id|m|r|b|w|wb|wr\n'+Object.entries(A).map(([k,a])=>k+'|'+a.join('|')).join('\n'))

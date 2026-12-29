@@ -1,0 +1,3 @@
+const fs=require('fs'),E=require('../js/engine.js'),W='work/';const S=JSON.parse(fs.readFileSync(W+'states.json')),P={},R=[],G=JSON.parse(fs.readFileSync(W+'gaps.json')),M=Object.fromEntries(JSON.parse(fs.readFileSync(W+'matches.json')).map(m=>[m.id,m]));
+for(const s of S){const p=P[s.y]||(P[s.y]=JSON.parse(fs.readFileSync(`${W}fit/pre${s.y}.json`)));const r=E.live(p,s.bat.map(i=>p.pl[i]),s.bowl.map(i=>p.pl[i]),s.v,s,{n:1000,raw:1,edge:-(1-E.CFG.shrink)*(G[s.id]||0)*(s.bat.join()===M[s.id].p1.join()?1:-1)/E.CFG.logitPerUnit});R.push([s.id,s.y,s.inn,s.lb,r.p,s.win,s.runs,s.wk].join('|'))}
+fs.writeFileSync(W+'live.csv','id|y|inn|lb|p|win|r|wk\n'+R.join('\n'))
