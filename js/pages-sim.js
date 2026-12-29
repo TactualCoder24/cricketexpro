@@ -30,6 +30,14 @@ const SCENARIOS = [
   { k: 'eden', n: 'Playoffs at Eden Gardens', d: 'The base forecast puts them in Ahmedabad', make: () => ({ finalAt: 'Eden Gardens, Kolkata' }) },
   { k: 'overseas', n: 'No overseas players', d: 'Indian players only, in every squad', make: () => ({ out: Object.fromEntries(Object.keys(P27).filter(i => P27[i][0].os).map(i => [i, 1])) }) },
   { k: 'six', n: 'Top six qualify', d: 'Two more teams reach the playoffs', make: () => ({ format: 'six' }) },
+  { k: 'crawl', n: 'Slow turners at every ground', d: 'First innings drop from about 195 to about 145', make: () => ({ cond: { pitch: -2, spin: 3 } }) },
+  { k: 'runfest', n: 'Flat pitches at every ground', d: 'First innings average close to 240', make: () => ({ cond: { pitch: 2 } }) },
+  { k: 'super', n: 'Bumrah and Sooryavanshi join RCB', d: 'The champions add the two biggest names', make: () => ({ move: { [pid('Jasprit Bumrah')]: 'RCB', [pid('Vaibhav Sooryavanshi')]: 'RCB' } }) },
+  { k: 'vsgt', n: 'Sooryavanshi plays for Gujarat', d: 'One of the most valuable single moves we found', make: () => ({ move: { [pid('Vaibhav Sooryavanshi')]: 'GT' } }) },
+  { k: 'pooran', n: 'Pooran plays for Rajasthan', d: 'Lucknow lose their captain', make: () => ({ move: { [pid('Nicholas Pooran')]: 'RR' } }) },
+  { k: 'narine', n: 'Narine plays for Delhi', d: 'His first IPL season away from Kolkata', make: () => ({ move: { [pid('Sunil Narine')]: 'DC' } }) },
+  { k: 'caps', n: 'All ten captains are injured', d: 'Every team loses its leader at once', make: () => ({ out: Object.fromEntries(NOW.map(t => [pid(TEAMS[t].cap), 1])) }) },
+  { k: 'five', n: 'Mumbai lose their first five', d: 'Can they still make the playoffs?', make: () => ({ fixed: Object.fromEntries(DB.model.fixtures.map((f, i) => [f, i]).filter(([f]) => f.slice(0, 2).includes('MI')).slice(0, 5).map(([f, i]) => [i, f[0] === 'MI' ? f[1] : f[0]])) }) },
   { k: 'chase', n: 'Every captain chooses to chase', d: 'The toss winner always fields', make: () => ({ toss: 1 }) }
 ];
 const FORMATS = { page: 'Current: top four, two chances for the top two', semis: 'Top four, straight semi-finals', six: 'Top six qualify', top2: 'Final only, top two', league: 'No playoffs, table-topper wins' };

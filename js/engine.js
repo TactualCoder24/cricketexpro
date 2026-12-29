@@ -241,7 +241,9 @@
     const res = { n: N, codes, pos: codes.map(() => new Float64Array(nt)), pts: codes.map(() => []), wins: codes.map(() => 0), title: new Float64Array(nt), final: new Float64Array(nt), top4: new Float64Array(nt), top2: new Float64Array(nt), last: new Float64Array(nt), cut: [], pl: {}, h2h: codes.map(() => new Float64Array(nt)), h2n: codes.map(() => new Float64Array(nt)), scores: [], fx: fixtures.map(() => 0) };
     const squads = codes.map(c => teams[c].squad.map(ready)); const edge = o.edge == null ? CFG.home : o.edge, tsd = o.teamSd == null ? CFG.teamSd : o.teamSd, cond = o.cond || {};
     squads.forEach((S, t) => S.forEach(p => { res.pl[p.id] = { t, m: 0, r: 0, b: 0, w: 0, wb: 0, wr: 0, o: 0, x: 0, R: [], W: [], cap: 0, pcap: 0 }; }));
-    const cal = squads.map(S => calib(P, order(S.filter(p => p.xi && !p.gone)))), nQ = o.playoffs || 4;
+    // A side that has lost a first-choice player is rated with the replacements who would really play.
+    const usual = (S, t) => S.some(p => p.xi && p.gone) ? pick(S, S.map(p => ({ lost: !!p.gone })), () => 1, teams[codes[t]], o).map(i => S[i]) : S.filter(p => p.xi && !p.gone);
+    const cal = squads.map((S, t) => calib(P, order(usual(S, t)))), nQ = o.playoffs || 4;
     for (let q = 0; q < N; q++) {
       const ts = codes.map((c) => r.n() * tsd + (teams[c].adj || 0));
       const form = squads.map(S => S.map(p => { const lost = r() < (p.out == null ? 0.06 : p.out); return { z: r.n() * Math.hypot(CFG.formSd, p._us) + (p.hot || 0), zw: r.n() * Math.hypot(CFG.formSd, p._uw) + (p.hot || 0), lost, r: 0, b: 0, w: 0, wb: 0, wr: 0, m: 0, o: 0, x: 0 }; }));

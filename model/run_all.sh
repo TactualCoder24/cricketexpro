@@ -17,6 +17,7 @@ python3 alltime.py       # data/alltime.json
 python3 hub.py           # careers, scorecards, records, matchups
 python3 check_hub.py
 node check_text.js        # phrases the scenario box must understand
+node check_engine.js
 node backtest.js work/bt.csv 2000
 python3 states.py && node livebt.js && node plbt.js
 python3 accuracy.py      # data/accuracy.json
