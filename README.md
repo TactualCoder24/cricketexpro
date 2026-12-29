@@ -1,20 +1,27 @@
-# CricketExpro: IPL 2027 simulator
+# CricketExpro
 
-CricketExpro forecasts the 2027 Indian Premier League by simulating it ball by ball. It plays the season 20,000 times and shows how often each team wins the title, reaches the playoffs and finishes in each place. You can also change the squads, pitches, rules or results and see how the season plays out differently.
+One place for the Indian Premier League: every player, scorecard and record since 2008, and a ball-by-ball simulator for the 2027 season.
+
+The simulator plays the season 20,000 times and shows how often each team wins the title, reaches the playoffs and finishes in each place. You can also change the squads, pitches, rules or results and see how the season plays out differently.
 
 ## What it does
 
+- **Players:** full batting, bowling and fielding figures for all 809 IPL players, by season and team.
+- **Scorecards:** all 1,242 completed or part-played matches, with an over-by-over chart.
+- **Records:** highest scores, best bowling, fastest fifties and hundreds, partnerships, totals and chases.
+- **Head to head:** any team against any team, and any batter against any bowler.
+- **Search:** find a player, team, season, match or ground.
 - **Season simulator:** predicted points table, title and playoff chances, and what-if scenarios.
 - **Match predictor:** win chances for any two teams at any ground.
-- **Live match:** win probability from any point in a match.
+- **Win chance:** enter the score at any point in a match to see who is ahead.
 - **All-time match-ups:** teams from different seasons play each other.
-- **Players and teams:** projected runs and wickets, and where each side is strong.
-- **History:** every IPL season since 2008, with grounds and how the game has changed.
+- **2027 projections:** projected runs and wickets, and where each side is strong.
+- **Seasons and grounds:** every points table and playoff since 2008, how each ground plays, and how the game has changed.
 - **Accuracy:** how the model did on seasons it had not seen.
 
 ## How it works
 
-The model estimates what can happen on each ball from the batter, the bowler, the ground and the state of the match. It learns from all 1,243 IPL matches from 2008 to 2026 and about 7,000 other men's T20 matches. Recent matches count for more.
+The simulator estimates what can happen on each ball from the batter, the bowler, the ground and the state of the match. It learns from all 1,243 IPL matches from 2008 to 2026 and about 7,000 other men's T20 matches. Recent matches count for more.
 
 ## How good is it?
 

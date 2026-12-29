@@ -1,5 +1,5 @@
 /* Names and colours. Change SITE.name here to rename the site. */
-const SITE = { name: 'CricketExpro', tag: 'Ball-by-ball simulator for IPL 2027 and every season since 2008', updated: '29 December 2026' };
+const SITE = { name: 'CricketExpro', tag: 'every IPL match, player and season', updated: '29 December 2026' };
 const TEAMS = {
   CSK: { n: 'Chennai Super Kings', c: '#F3BC1C', k: '#1b1500', cap: 'Ruturaj Gaikwad' },
   DC: { n: 'Delhi Capitals', c: '#2C6FD1', k: '#fff', cap: 'KL Rahul', was: 'Delhi Daredevils until 2018' },
