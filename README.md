@@ -12,11 +12,13 @@ The simulator plays the season 20,000 times and shows how often each team wins t
 - **Head to head:** any team against any team, and any batter against any bowler.
 - **Search:** find a player, team, season, match or ground.
 - **Season simulator:** predicted points table, title and playoff chances, and what-if scenarios.
+- **Write your own scenario:** type something like "Bumrah injured, turning pitch at Chepauk, final in Kolkata" and the season is replayed that way.
 - **Match predictor:** win chances for any two teams at any ground.
 - **Win chance:** enter the score at any point in a match to see who is ahead.
 - **All-time match-ups:** teams from different seasons play each other.
 - **2027 projections:** projected runs and wickets, and where each side is strong.
-- **Seasons and grounds:** every points table and playoff since 2008, how each ground plays, and how the game has changed.
+- **Grounds:** a page for each of 36 grounds with its records, top players and what-ifs.
+- **Seasons:** every points table and playoff since 2008, and how the game has changed.
 - **Accuracy:** how the model did on seasons it had not seen.
 
 ## How it works

@@ -20,6 +20,9 @@ for y, s in S.items():
     for r in rows:
         if r['y'] == int(y): q = by.setdefault(r['id'], [0, 0, 0]); q[0] += r['r']; q[1] += r['b']; q[2] += r['w']
     ok([b[2] for b in s['bat']] == sorted((q[0] for q in by.values()), reverse=True)[:10], 'bat', y); ok([b[2] for b in s['bowl']] == sorted((q[2] for q in by.values()), reverse=True)[:10], 'bowl', y)
+G = L('grounds.json'); V = L('venues.json'); ok(set(G) == set(V), 'grounds', set(G) ^ set(V))
+for v, g in G.items():
+    tot = [q for s in S.values() for m in s['m'] if m[1] == v and m[4] for q in m[5:7] if q]; ok(max(q[0] for q in tot) == g['high'][0][0], 'ground high', v)
 f = 0
 for i, v in F.items():
     if v.get('c'):

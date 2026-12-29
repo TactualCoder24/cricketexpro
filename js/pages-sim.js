@@ -20,24 +20,39 @@ const SCENARIOS = [
   { k: 'form', n: 'Kohli and Rohit in peak form', d: 'Both get the hot-form boost all season', make: () => ({ form: { [pid('Virat Kohli')]: 1, [pid('Rohit Sharma')]: 1 } }) },
   { k: 'vs', n: 'Sooryavanshi misses the season', d: 'Rajasthan without the 2026 Orange Cap winner', make: () => ({ out: { [pid('Vaibhav Sooryavanshi')]: 1 } }) },
   { k: 'league', n: 'Top of the table takes the trophy', d: 'No playoffs, as in football leagues', make: () => ({ format: 'league' }) },
+  { k: 'uae', n: 'The whole IPL in the UAE', d: 'Dubai, Abu Dhabi and Sharjah, as in 2020', make: () => ({ at: 'UAE' }) },
+  { k: 'sa', n: 'The whole IPL in South Africa', d: 'Four grounds used in 2009', make: () => ({ at: 'South Africa' }) },
+  { k: 'chepauk', n: 'Every match at Chepauk', d: 'One ground, no home side', make: () => ({ at: 'Chepauk, Chennai' }) },
+  { k: 'turner', n: 'Chepauk becomes a rank turner', d: 'Chennai\u2019s home pitch turns far more than usual', make: () => ({ vcond: { 'Chepauk, Chennai': { spin: 3, pitch: -0.5 } } }) },
+  { k: 'road', n: 'Wankhede and Chinnaswamy as flat as they get', d: 'About 40 more runs an innings at both', make: () => ({ vcond: { 'Wankhede, Mumbai': { pitch: 2 }, 'Chinnaswamy, Bengaluru': { pitch: 2 } } }) },
+  { k: 'hills', n: 'A green top in Dharamsala', d: 'The new ball swings for Punjab\u2019s matches there', make: () => ({ vcond: { Dharamsala: { swing: 3 } } }) },
+  { k: 'raipur', n: 'RCB play every home match in Raipur', d: 'No cricket at the Chinnaswamy', make: () => ({ home: { RCB: 'Raipur' } }) },
+  { k: 'eden', n: 'Playoffs at Eden Gardens', d: 'The base forecast puts them in Ahmedabad', make: () => ({ finalAt: 'Eden Gardens, Kolkata' }) },
+  { k: 'overseas', n: 'No overseas players', d: 'Indian players only, in every squad', make: () => ({ out: Object.fromEntries(Object.keys(P27).filter(i => P27[i][0].os).map(i => [i, 1])) }) },
+  { k: 'six', n: 'Top six qualify', d: 'Two more teams reach the playoffs', make: () => ({ format: 'six' }) },
   { k: 'chase', n: 'Every captain chooses to chase', d: 'The toss winner always fields', make: () => ({ toss: 1 }) }
 ];
 const FORMATS = { page: 'Current: top four, two chances for the top two', semis: 'Top four, straight semi-finals', six: 'Top six qualify', top2: 'Final only, top two', league: 'No playoffs, table-topper wins' };
-const Sim = { sc: {}, res: null, tok: 0, tab: 'quick', team: 'MI', name: '' };
+const EXAMPLES = ['Bumrah injured and a turning pitch at Chepauk', 'Trade Kohli to CSK', 'Whole IPL in the UAE, heavy dew', 'MI win their first five matches', 'Flat pitch at Eden Gardens, final in Mumbai'];
+const Sim = { text: '', note: null, ground: '', sc: {}, res: null, tok: 0, tab: 'quick', team: 'MI', name: '' };
 const clean = sc => { const o = {}; for (const k in sc) { const v = sc[k]; if (v && typeof v === 'object') { const e = Object.fromEntries(Object.entries(v).filter(([, x]) => x !== 0 && x != null && x !== '')); if (Object.keys(e).length) o[k] = e; } else if (v || k === 'toss' && v === 0) o[k] = v; } return o; };
 const encode = sc => btoa(unescape(encodeURIComponent(JSON.stringify(sc)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const decode = s => { try { return JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))))); } catch (e) { return null; } };
 function describe(sc) {
   const nm = i => esc((indexPlayers()[i] || [{ n: i }])[0].n), L = [];
-  for (const i in sc.out || {}) L.push([nm(i) + ' out for the season', ['out', i]]); for (const i in sc.fit || {}) L.push([nm(i) + ' fully fit', ['fit', i]]);
+  const gone = Object.keys(sc.out || {}); if (gone.length > 12) L.push([gone.length + ' players out for the season', ['out']]); else for (const i of gone) L.push([nm(i) + ' out for the season', ['out', i]]); for (const i in sc.fit || {}) L.push([nm(i) + ' fully fit', ['fit', i]]); for (const i in sc.miss || {}) L.push([`${nm(i)} misses about ${sc.miss[i]} ${sc.miss[i] === 1 ? 'match' : 'matches'}`, ['miss', i]]);
   for (const i in sc.form || {}) L.push([nm(i) + (sc.form[i] > 0 ? ' in peak form' : ' out of form'), ['form', i]]); for (const i in sc.move || {}) L.push([nm(i) + ' to ' + sc.move[i], ['move', i]]);
   for (const t in sc.xi || {}) L.push(['Custom ' + t + ' line-up', ['xi', t]]); for (const t in sc.adj || {}) L.push([t + (sc.adj[t] > 0 ? ' stronger' : ' weaker'), ['adj', t]]);
   const c = sc.cond || {}; if (c.pitch) L.push([c.pitch > 0 ? 'Flatter pitches' : 'Slower pitches', ['cond', 'pitch']]); if (c.dew) L.push(['Dew at night', ['cond', 'dew']]); if (c.swing) L.push(['More early swing', ['cond', 'swing']]); if (c.spin) L.push([c.spin > 0 ? 'More spin' : 'Less spin', ['cond', 'spin']]);
-  if (sc.noImpact) L.push(['No Impact Player', ['noImpact']]); if (sc.neutral) L.push(['No home advantage', ['neutral']]); if (sc.format && sc.format !== 'page') L.push([FORMATS[sc.format].split(',')[0], ['format']]); if (sc.toss != null) L.push(['Toss winner always fields', ['toss']]);
+  const cw = c => [c.pitch && (c.pitch > 0 ? 'flatter' : 'slower'), c.spin && (c.spin > 0 ? 'more spin' : 'less spin'), c.swing && 'more swing', c.dew && 'dew'].filter(Boolean).join(', '); for (const v in sc.vcond || {}) L.push([esc(`${v.split(',')[0]}: ${cw(sc.vcond[v])}`), ['vcond', v]]);
+  if (sc.at) L.push(['Every match: ' + esc(sc.at), ['at']]); for (const t in sc.home || {}) L.push([`${t} at home in ${esc(sc.home[t])}`, ['home', t]]); if (sc.finalAt) L.push(['Playoffs: ' + esc(sc.finalAt), ['finalAt']]);
+  if (sc.noImpact) L.push(['No Impact Player', ['noImpact']]); if (sc.neutral) L.push(['No home advantage', ['neutral']]); if (sc.format && sc.format !== 'page') L.push([FORMATS[sc.format].split(',')[0], ['format']]); if (sc.toss != null) L.push([sc.toss ? 'Toss winner always fields' : 'Toss winner always bats', ['toss']]);
   const f = Object.keys(sc.fixed || {}).length; if (f) L.push([f + (f > 1 ? ' results' : ' result') + ' entered', ['fixed']]); return L;
 }
 const condSliders = (c, pre) => [['pitch', 'Pitch', -2, 2, 0.5, 'Bowler-friendly', 'Flat', v => v ? `about ${Math.abs(v * 20)} runs ${v > 0 ? 'more' : 'fewer'} an innings` : 'as usual for the ground'], ['dew', 'Dew', 0, 0.5, 0.1, 'Dry', 'Heavy', v => v ? 'chasing gets easier, spin loses grip' : 'the usual amount'], ['swing', 'New-ball swing', 0, 3, 1, 'Usual', 'A lot', v => v ? 'fast bowlers gain in the powerplay' : 'as usual'], ['spin', 'Turn', -2, 3, 1, 'Little', 'A lot', v => v ? (v > 0 ? 'spinners gain, pace unchanged' : 'spinners lose their help') : 'as usual']]
   .map(([k, l, a, b, s, lo, hi, f]) => `<label class="slide"><span><b>${l}</b><em data-out="${k}">${f(+(c[k] || 0))}</em></span><input type="range" id="${pre}-${k}" data-cond="${k}" min="${a}" max="${b}" step="${s}" value="${c[k] || 0}"><small><i>${lo}</i><i>${hi}</i></small></label>`).join('');
+const gList = one => cur => { const h = [...new Set(NOW.flatMap(t => DB.model.homes[t].map(x => x[0])))], rest = Object.keys(DB.model.ven).filter(v => !h.includes(v)).sort(); return (one ? '' : ['UAE', 'South Africa'].map(v => opt(v, v + ' (several grounds)', cur)).join('')) + h.sort().concat(rest).map(v => opt(v, v, cur)).join(''); };
+const noteHtml = () => { const n = Sim.note; if (!n) return '<p class="hint">Name players, teams, grounds, pitches, rules or results. It is read by fixed rules, so keep it plain.</p>'; if (n.empty) return '<p class="hint">Type something first, such as \u201cKohli in peak form\u201d.</p>'; return `${n.ok ? '<p class="okay">Added to the list below and simulated.</p>' : ''}${n.notes.map(x => `<p class="hint">${esc(x)}</p>`).join('')}${n.miss.map(x => `<p class="warn">${esc(x)}</p>`).join('')}`; };
 const condText = { pitch: v => v ? `about ${Math.abs(v * 20)} runs ${v > 0 ? 'more' : 'fewer'} an innings` : 'as usual for the ground', dew: v => v ? 'chasing gets easier, spin loses grip' : 'the usual amount', swing: v => v ? 'fast bowlers gain in the powerplay' : 'as usual', spin: v => v ? (v > 0 ? 'spinners gain, pace unchanged' : 'spinners lose their help') : 'as usual' };
 
 Pages.simulate = {
@@ -47,12 +62,14 @@ Pages.simulate = {
   init(root) {
     indexPlayers(); this.root = root; this.controls(); this.run();
     root.addEventListener('click', e => this.click(e)); root.addEventListener('input', e => this.input(e)); root.addEventListener('change', e => this.change(e));
+    root.addEventListener('submit', e => { e.preventDefault(); this.write($('#s-text').value); }); root.addEventListener('keydown', e => { if (e.target.id === 's-text' && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); this.write(e.target.value); } });
+    if (Sim.go) { Sim.go = false; this.write(Sim.text); }
   },
-  leave() { Sim.tok++; },
+  leave() { Sim.tok++; clearTimeout(this.tm); },
   controls() {
     const s = Sim.sc, D = DB.model, on = describe(s), tabs = { quick: 'Scenarios', squads: 'Squads', cond: 'Conditions', rules: 'Rules', results: 'Results' };
     const body = {
-      quick: () => `<div class="scen">${SCENARIOS.map(x => `<button data-scen="${x.k}"><b>${x.n}</b><span>${x.d}</span></button>`).join('')}</div>`,
+      quick: () => `<h3 class="flush">Ready-made</h3><div class="scen">${SCENARIOS.map(x => `<button data-scen="${x.k}"><b>${x.n}</b><span>${x.d}</span></button>`).join('')}</div>`,
       squads: () => {
         const T = Scenario.squads(D, s), t = Sim.team, S = T[t].slice().sort((a, b) => (a.xi || 99) - (b.xi || 99) || b.val - a.val), os = S.filter(p => p.xi && p.os).length, n = S.filter(p => p.xi).length;
         const row = p => { const st = s.out && s.out[p.id] ? 'out' : s.fit && s.fit[p.id] ? 'fit' : s.form && s.form[p.id] ? (s.form[p.id] > 0 ? 'hot' : 'cold') : ''; return `<li class="${p.xi && !p.gone ? 'in' : ''}${p.gone ? ' gone' : ''}"><button class="pick" data-xi="${p.id}" aria-pressed="${!!p.xi}" aria-label="${p.xi ? 'Drop' : 'Pick'} ${esc(p.n)}">${p.xi && !p.gone ? p.xi : '+'}</button><a href="#player-${p.id}">${esc(p.n)}</a><small>${p.os ? 'Overseas ' : ''}${Scenario.role(p)}</small><select id="st-${p.id}" data-state="${p.id}" aria-label="Status of ${esc(p.n)}">${opt('', 'Usual', st)}${opt('hot', 'Peak form', st)}${opt('cold', 'Out of form', st)}${opt('out', 'Out injured', st)}${p.out > 0.1 || st === 'fit' ? opt('fit', 'Fully fit', st) : ''}${NOW.filter(x => x !== t).map(x => opt('>' + x, 'Trade to ' + x, '')).join('')}</select></li>`; };
@@ -60,7 +77,7 @@ Pages.simulate = {
           <label class="slide"><span><b>Overall strength</b><em>${s.adj && s.adj[t] ? (s.adj[t] > 0 ? 'about +' : 'about \u2212') + Math.round(Math.abs(s.adj[t]) * 33) + ' points of win chance a match' : 'as rated'}</em></span><input type="range" id="sq-adj" min="-0.45" max="0.45" step="0.15" value="${(s.adj && s.adj[t]) || 0}"><small><i>Weaker</i><i>Stronger</i></small></label>
           <p class="hint">First twelve, in batting order (eleven plus the Impact Player). ${n < 12 ? 'Pick ' + (12 - n) + ' more.' : ''} ${os > 4 ? '<b class="warn">More than four overseas players.</b>' : os + ' of 4 overseas places used.'}</p><ul class="squad">${S.map(row).join('')}</ul>`;
       },
-      cond: () => `<p class="hint">Applies to every match, on top of what each ground usually does.</p>${condSliders(s.cond || {}, 's')}`,
+      cond: () => `<label class="fld">These sliders apply to<select id="s-ground">${opt('', 'Every ground', Sim.ground)}${gList(true)(Sim.ground)}</select></label><p class="hint gap">On top of what ${Sim.ground ? 'this ground' : 'each ground'} usually does.</p>${condSliders((Sim.ground ? (s.vcond || {})[Sim.ground] : s.cond) || {}, 's')}<label class="fld">Where league matches are played<select id="s-at">${opt('', 'Usual home grounds', s.at || '')}${gList()(s.at || '')}</select></label><label class="fld gap">Where the playoffs are played<select id="s-final">${opt('', s.at ? 'Same as the league' : 'Ahmedabad (assumed)', s.finalAt || '')}${gList()(s.finalAt || '')}</select></label>${s.at ? '<p class="hint">With one host, no side gets home advantage.</p>' : ''}`,
       rules: () => `<label class="fld">Playoff format<select id="s-format">${Object.entries(FORMATS).map(([k, v]) => opt(k, v, s.format || 'page')).join('')}</select></label>
         <label class="tick"><input type="checkbox" id="s-impact"${s.noImpact ? '' : ' checked'}> Impact Player allowed</label><label class="tick"><input type="checkbox" id="s-home"${s.neutral ? '' : ' checked'}> Home advantage</label><label class="tick"><input type="checkbox" id="s-toss"${s.toss === 1 ? ' checked' : ''}> Toss winner always fields</label>
         <p class="hint">The BCCI had the Impact Player rule under review in October 2026, so it is worth trying both ways.</p>`,
@@ -68,16 +85,25 @@ Pages.simulate = {
     };
     const saved = store.get('saved', []);
     $('#ctl', this.root).innerHTML = `<div class="tabs" role="tablist">${Object.entries(tabs).map(([k, l]) => `<button role="tab" data-tab="${k}" aria-selected="${k === Sim.tab}">${l}</button>`).join('')}</div>
+      <form class="write" id="s-write"><label class="fld" for="s-text">Write your own scenario</label><textarea id="s-text" rows="2" maxlength="600" placeholder="Bumrah injured, turning pitch at Chepauk, final in Kolkata">${esc(Sim.text)}</textarea><div class="chips"><button class="btn small">Simulate it</button><button type="button" data-eg>Show me an example</button></div><div id="s-note" role="status">${noteHtml()}</div></form>
       <div class="changes">${on.length ? on.map(([l, k]) => `<button data-undo="${k.join('|')}" aria-label="Undo: ${l}">${l}<span aria-hidden="true">\u00d7</span></button>`).join('') + '<button class="link" data-reset>Reset all</button>' : '<span class="hint">No changes yet. This is the base forecast.</span>'}</div>
       <div class="pane">${body[Sim.tab]()}</div>
       <div class="saveb"><button data-save${on.length ? '' : ' disabled'}>Save scenario</button>${self.claude ? '' : `<button data-copy${on.length ? '' : ' disabled'}>Copy link</button>`}${saved.length ? `<select id="s-load" aria-label="Open a saved scenario"><option value="">Open saved</option>${saved.map((x, i) => opt(i, x.n, '')).join('')}</select>` : ''}<span id="s-msg" role="status"></span></div>`;
+  },
+  write(text) {
+    Sim.text = text; const caps = Object.fromEntries(NOW.map(t => [t, TEAMS[t].cap])), r = ScenarioText.parse(text, DB.model, caps); Sim.note = { ...r, empty: !text.trim() };
+    if (r.ok) this.set(s => { for (const k in r.sc) { const v = r.sc[k]; if (typeof v !== 'object') { s[k] = v; continue; } if (['out', 'fit', 'form', 'miss'].includes(k)) for (const q of ['out', 'fit', 'form', 'miss']) if (s[q]) { s[q] = { ...s[q] }; for (const i in v) delete s[q][i]; } } for (const k in r.sc) if (typeof r.sc[k] === 'object') s[k] = { ...s[k], ...r.sc[k] }; }); else this.controls();
+    if (r.miss.length) need('careers').then(() => { // a retired or unsold player deserves a better answer
+      const names = Object.values(DB.careers.p).map(v => v[0]), q = r.miss.map(m => { const w = (m.match(/Did not understand \u201c(.+)\u201d/) || [])[1]; if (!w) return m; const t = ScenarioText.plain(w).split(/[^a-z]+/).filter(x => x.length > 3), f = names.filter(n => t.includes(ScenarioText.plain(n).split(' ').pop())); return f.length && f.length < 4 ? `${f.join(' and ')} ${f.length > 1 ? 'are' : 'is'} not in a 2027 squad.` : m; }); if (Sim.note && Sim.text === text) { Sim.note.miss = q; if ($('#s-note')) $('#s-note').innerHTML = noteHtml(); }
+    }).catch(() => { });
   },
   set(f) { f(Sim.sc); Sim.sc = clean(Sim.sc); const y = $('.pane', this.root), top = y ? y.scrollTop : 0; this.controls(); if ($('.pane', this.root)) $('.pane', this.root).scrollTop = top; clearTimeout(this.tm); this.tm = setTimeout(() => this.run(), 180); },
   click(e) {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
     if (d.tab) { Sim.tab = d.tab; this.controls(); }
     else if (d.scen) this.set(s => { const x = SCENARIOS.find(q => q.k === d.scen).make(); for (const k in x) s[k] = typeof x[k] === 'object' ? Object.assign({}, s[k], x[k]) : x[k]; });
-    else if ('reset' in d) this.set(() => { Sim.sc = {}; });
+    else if ('eg' in d) { this.eg = ((this.eg == null ? -1 : this.eg) + 1) % EXAMPLES.length; Sim.sc = {}; this.write(EXAMPLES[this.eg]); }
+    else if ('reset' in d) { Sim.text = ''; Sim.note = null; this.set(() => { Sim.sc = {}; }); }
     else if (d.undo) this.set(s => { const [k, i] = d.undo.split('|'); if (i) { s[k] = Object.assign({}, s[k]); delete s[k][i]; } else delete s[k]; });
     else if (d.fix) this.set(s => { const [k, t] = d.fix.split('|'); s.fixed = Object.assign({}, s.fixed); if (s.fixed[k] === t) delete s.fixed[k]; else s.fixed[k] = t; });
     else if (d.xi) this.set(s => { const t = Sim.team, cur = Scenario.squads(DB.model, s)[t].filter(p => p.xi).sort((a, b) => a.xi - b.xi).map(p => p.id); let l = cur.includes(d.xi) ? cur.filter(i => i !== d.xi) : cur.concat(d.xi); if (l.length > 12) { const T = DB.model.teams, v = i => P27[i][0].val; const w = cur.slice().sort((a, b) => v(a) - v(b))[0]; l = l.filter(i => i !== w); } const po = i => { const p = P27[i][0]; return p.xi || p.pos + 0.5; }; if (!cur.includes(d.xi)) { l = l.filter(i => i !== d.xi); let at = l.findIndex(i => po(i) > po(d.xi)); if (at < 0) at = l.length; l.splice(at, 0, d.xi); } s.xi = Object.assign({}, s.xi, { [t]: l }); });
@@ -87,9 +113,11 @@ Pages.simulate = {
   input(e) { const c = e.target.dataset.cond; if (c) $(`[data-out="${c}"]`, this.root).textContent = condText[c](+e.target.value); },
   change(e) {
     const t = e.target, d = t.dataset;
-    if (d.cond) this.set(s => { s.cond = Object.assign({}, s.cond, { [d.cond]: +t.value }); });
+    if (t.id === 's-ground') { Sim.ground = t.value; this.controls(); } else if (t.id === 's-at') this.set(s => { s.at = t.value; }); else if (t.id === 's-final') this.set(s => { s.finalAt = t.value; });
+    else if (d.cond && Sim.ground) this.set(s => { const c = { ...((s.vcond || {})[Sim.ground]), [d.cond]: +t.value }; if (!c[d.cond]) delete c[d.cond]; s.vcond = { ...s.vcond, [Sim.ground]: Object.keys(c).length ? c : 0 }; });
+    else if (d.cond) this.set(s => { s.cond = Object.assign({}, s.cond, { [d.cond]: +t.value }); });
     else if (t.id === 'sq-team') { Sim.team = t.value; this.controls(); } else if (t.id === 'sq-adj') this.set(s => { s.adj = Object.assign({}, s.adj, { [Sim.team]: +t.value }); });
-    else if (d.state) this.set(s => { const i = d.state, v = t.value; for (const k of ['out', 'fit', 'form']) { s[k] = Object.assign({}, s[k]); delete s[k][i]; } if (v === 'out') s.out[i] = 1; else if (v === 'fit') s.fit[i] = 1; else if (v === 'hot') s.form[i] = 1; else if (v === 'cold') s.form[i] = -1; else if (v[0] === '>') { s.move = Object.assign({}, s.move, { [i]: v.slice(1) }); if (P27[i][1] === v.slice(1)) delete s.move[i]; if (s.xi) { s.xi = Object.assign({}, s.xi); delete s.xi[Sim.team]; } } });
+    else if (d.state) this.set(s => { const i = d.state, v = t.value; for (const k of ['out', 'fit', 'form', 'miss']) { s[k] = Object.assign({}, s[k]); delete s[k][i]; } if (v === 'out') s.out[i] = 1; else if (v === 'fit') s.fit[i] = 1; else if (v === 'hot') s.form[i] = 1; else if (v === 'cold') s.form[i] = -1; else if (v[0] === '>') { s.move = Object.assign({}, s.move, { [i]: v.slice(1) }); if (P27[i][1] === v.slice(1)) delete s.move[i]; if (s.xi) { s.xi = Object.assign({}, s.xi); delete s.xi[Sim.team]; } } });
     else if (t.id === 's-format') this.set(s => { s.format = t.value === 'page' ? '' : t.value; }); else if (t.id === 's-impact') this.set(s => { s.noImpact = t.checked ? 0 : 1; }); else if (t.id === 's-home') this.set(s => { s.neutral = t.checked ? 0 : 1; }); else if (t.id === 's-toss') this.set(s => { if (t.checked) s.toss = 1; else delete s.toss; });
     else if (t.id === 's-load' && t.value !== '') { const x = store.get('saved', [])[+t.value]; if (x) this.set(() => { Sim.sc = x.sc; }); }
   },

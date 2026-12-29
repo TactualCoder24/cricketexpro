@@ -1,5 +1,5 @@
 """Careers, scorecards, records and batter-v-bowler figures from the raw match files.
-Needs only Python. Run from the model folder. Writes data/careers.json, records.json, matchups.json and cards/<year>.json."""
+Needs only Python. Run from the model folder. Writes data/careers.json, records.json, matchups.json, grounds.json and cards/<year>.json."""
 import json, glob, os, re
 from collections import defaultdict
 RAW = 'raw/ipl/json/ipl_match/'; OUT = '../data/'
@@ -101,6 +101,13 @@ dump(dict(k=['y', 't'] + KEYS, p={i: [NAME[i], v] for i, v in P.items()}), 'care
 top = lambda k, f, n=25, keep=lambda x: True: sorted(filter(keep, R[k]), key=f)[:n]
 rec = dict(score=top('score', lambda x: (-x[0], x[1])), fig=top('fig', lambda x: (-x[0], x[1])), stand=top('stand', lambda x: (-x[0], x[1])), fast50=top('fast50', lambda x: (x[0], -x[5])), fast100=top('fast100', lambda x: (x[0], -x[5])), high=top('total', lambda x: (-x[0], x[2])), low=top('total', lambda x: (x[0], x[2]), keep=lambda x: x[6]), winr=top('winr', lambda x: -x[0]), chase=top('chase', lambda x: (-x[0], x[2])))
 dump(rec, 'records.json')
+G = defaultdict(lambda: [defaultdict(lambda: [0] * 6), defaultdict(lambda: [0] * 4)]); at = {k: m['v'] for c in cards.values() for k, m in c.items()}
+for r, b, f4, f6, no, i, t, o, k in R['score']: q = G[at[k]][0][i]; q[0] += 1; q[1] += r; q[2] += b; q[3] = max(q[3], r); q[4] += not no; q[5] += f6
+for w, r, b, i, t, o, k in R['fig']: q = G[at[k]][1][i]; q[0] += 1; q[1] += w; q[2] += r; q[3] += b
+pick = lambda k, f, v, col, n=5, keep=lambda x: True: sorted((x for x in R[k] if at[x[col]] == v and keep(x)), key=f)[:n]
+who = lambda x, c: x + [NAME[x[c]]]
+dump({v: dict(bat=[[i, NAME[i], *q] for i, q in sorted(b.items(), key=lambda x: (-x[1][1], x[1][2]))[:10]], bowl=[[i, NAME[i], *q] for i, q in sorted(w.items(), key=lambda x: (-x[1][1], x[1][2]))[:10]],
+    score=[who(x, 5) for x in pick('score', lambda x: (-x[0], x[1]), v, 8)], fig=[who(x, 3) for x in pick('fig', lambda x: (-x[0], x[1]), v, 6)], high=pick('total', lambda x: (-x[0], x[2]), v, 5), low=pick('total', lambda x: (x[0], x[2]), v, 5, keep=lambda x: x[6]), chase=pick('chase', lambda x: (-x[0], x[2]), v, 5)) for v, (b, w) in sorted(G.items())}, 'grounds.json')
 L = sorted({i for k in VS for i in k}); ix = {i: n for n, i in enumerate(L)}
 dump(dict(p=[[i, NAME[i]] for i in L], m=[[ix[a], ix[b], *v] for (a, b), v in VS.items()]), 'matchups.json')
 print(len(M), 'matches', len(P), 'players', len(VS), 'pairs')

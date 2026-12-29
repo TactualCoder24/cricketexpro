@@ -233,6 +233,8 @@
     return { p: win / fin.length, fin };
   }
 
+  /* conditions at one ground, on top of those set for every ground */
+  const addCond = (a, b) => { const c = Object.assign({}, a); for (const k in b) c[k] = (c[k] || 0) + b[k]; return c; };
   /* Round-robin season. teams: {code:{xi:[rec], bench:[rec]}}; fixtures: [home, away, venue] */
   function season(P, teams, fixtures, o) {
     o = o || {}; const N = o.n || 500, r = rng(o.seed || 2027), codes = Object.keys(teams), nt = codes.length, ix = {}; codes.forEach((c, i) => ix[c] = i);
@@ -248,9 +250,10 @@
         const L = [h, a].map(t => pick(squads[t], form[t], r, teams[codes[t]], o));
         const mk = (t, l) => ({ pl: l.map(i => squads[t][i]), z: l.map(i => form[t][i].z), zw: l.map(i => form[t][i].zw) });
         const S = [mk(h, L[0]), mk(a, L[1])], tm = [h, a], G = [strength(P, S[0].pl), strength(P, S[1].pl)]; G[0].b += cal[h]; G[1].b += cal[a];
-        const f = (r() < 0.5) === (r() < (o.fieldP == null ? 0.8 : o.fieldP)) ? 1 : 0, g = 1 - f, pit = (cond.pitch || 0) + r.n() * CFG.pitchSd;
+        const vc = o.venCond && o.venCond[ven], here = vc ? addCond(cond, vc) : cond;
+        const f = (r() < 0.5) === (r() < (o.fieldP == null ? 0.8 : o.fieldP)) ? 1 : 0, g = 1 - f, pit = (here.pitch || 0) + r.n() * CFG.pitchSd;
         const e = (neutral ? 0 : f === 0 ? edge : -edge) + ts[tm[f]] - ts[tm[g]] + gapEdge(G[f], G[g]);
-        const I1 = innings(P, S[f], S[g], 0, ven, { ...cond, pitch: pit, edge: e }, G[g].plan), I2 = innings(P, S[g], S[f], 1, ven, { ...cond, pitch: pit, edge: -e }, G[f].plan);
+        const I1 = innings(P, S[f], S[g], 0, ven, { ...here, pitch: pit, edge: e }, G[g].plan), I2 = innings(P, S[g], S[f], 1, ven, { ...here, pitch: pit, edge: -e }, G[f].plan);
         const r1 = newRec(I1.nb, I1.nw), r2 = newRec(I2.nb, I2.nw), x = play(I1, 0, r, null, r1), y = play(I2, x.runs + 1, r, null, r2);
         log(form[tm[f]], L[f], r1, 0); log(form[tm[g]], L[g], r1, 1); log(form[tm[g]], L[g], r2, 0); log(form[tm[f]], L[f], r2, 1);
         L[0].forEach(i => form[h][i].m++); L[1].forEach(i => form[a][i].m++);

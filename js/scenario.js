@@ -1,6 +1,7 @@
 /* A scenario is a small plain object. apply() turns it into squads and options for the engine.
    {out:{id:1}, form:{id:+1|-1}, fit:{id:1}, move:{id:'MI'}, xi:{MI:[12 ids]}, adj:{MI:0.2},
-    cond:{pitch,dew,swing,spin}, noImpact, format, neutral, chase, fixed:{matchIndex:'MI'|'NR'}} */
+    miss:{id:matches}, cond:{pitch,dew,swing,spin}, vcond:{ground:{pitch,...}}, at:'ground or group for every match',
+    home:{MI:'ground'}, finalAt:'ground for the playoffs', noImpact, format, neutral, chase, fixed:{matchIndex:'MI'|'NR'}} */
 (function (root) {
   'use strict';
   const overs = p => p.pr[0] + p.pr[1] + p.pr[2] + p.pr[3];
@@ -46,20 +47,28 @@
       T[t].forEach(p => {
         if (sc.out && sc.out[p.id]) { p.out = 1; p.gone = 1; }
         if (sc.fit && sc.fit[p.id]) { p.out = 0.03; p.miss = 0.05; }
+        if (sc.miss && sc.miss[p.id]) p.miss = Math.min(1, sc.miss[p.id] / 14);
         if (sc.form && sc.form[p.id]) p.hot = 0.5 * sc.form[p.id];
       });
       if (touched.has(t) || (sc.xi && sc.xi[t])) fill(T[t]);
     }
     return T;
   }
+  const GROUPS = { UAE: ['Dubai', 'Abu Dhabi', 'Sharjah'], 'South Africa': ['Centurion', 'Kingsmead, Durban', 'Wanderers, Johannesburg', 'Newlands, Cape Town'] };
+  const grounds = v => GROUPS[v] || [v];
+  /* The match list with any change of ground */
+  function fixtures(D, sc) {
+    if (!sc || !(sc.at || sc.home)) return D.fixtures; const n = {};
+    return D.fixtures.map(([h, a, v], i) => { if (sc.at) { const g = grounds(sc.at); return [h, a, g[i % g.length]]; } const to = (sc.home || {})[h]; if (!to) return [h, a, v]; const g = grounds(to); n[h] = (n[h] || 0) + 1; return [h, a, g[(n[h] - 1) % g.length]]; });
+  }
   function apply(D, sc) {
     sc = sc || {}; const S = squads(D, sc), teams = {};
     for (const t in S) teams[t] = { squad: S[t], adj: (sc.adj && sc.adj[t]) || 0 };
-    const o = { cond: Object.assign({}, sc.cond), noImpact: !!sc.noImpact, neutral: !!sc.neutral, format: sc.format || 'page', fixed: sc.fixed || {} };
-    if (sc.neutral) o.edge = 0; if (sc.format === 'six') o.playoffs = 6; if (sc.format === 'top2') o.playoffs = 2; if (sc.format === 'league') o.playoffs = 1;
+    const o = { cond: Object.assign({}, sc.cond), noImpact: !!sc.noImpact, neutral: !!(sc.neutral || sc.at), venCond: sc.vcond || null, format: sc.format || 'page', fixed: sc.fixed || {} };
+    if (o.neutral) o.edge = 0; const fin = sc.finalAt || sc.at; if (fin) { const g = grounds(fin); o.playoffVenues = [0, 1, 2, 3].map(i => g[(3 - i) % g.length]); } if (sc.format === 'six') o.playoffs = 6; if (sc.format === 'top2') o.playoffs = 2; if (sc.format === 'league') o.playoffs = 1;
     if (sc.toss != null) o.fieldP = sc.toss;
     return { teams, o };
   }
-  const API = { squads, apply, fill, role, overs };
+  const API = { squads, apply, fill, role, overs, fixtures, GROUPS };
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.Scenario = API;
 })(typeof self !== 'undefined' ? self : this);
