@@ -10,6 +10,9 @@ The simulator plays the season 20,000 times and shows how often each team wins t
 - **Scorecards:** all 1,242 completed or part-played matches, with an over-by-over chart.
 - **Records:** highest scores, best bowling, fastest fifties and hundreds, partnerships, totals and chases.
 - **Head to head:** any team against any team, and any batter against any bowler.
+- **Build your own side:** pick players from any season and play them against every champion.
+- **Compare players:** any two careers side by side.
+- **Guess the player:** a daily quiz with six guesses.
 - **Search:** find a player, team, season, match or ground.
 - **Season simulator:** predicted points table, title and playoff chances, and what-if scenarios.
 - **Write your own scenario:** type something like "Bumrah injured, turning pitch at Chepauk, final in Kolkata" and the season is replayed that way.
